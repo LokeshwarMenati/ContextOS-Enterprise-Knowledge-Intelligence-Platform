@@ -25,8 +25,6 @@ services:
         sync: false
       - key: UVICORN_WORKERS
         value: "1"
-      - key: PORT
-        value: "8000"
       - key: DATABASE_URL
         value: sqlite:////app/backend/data/contextos.db
       - key: RATE_LIMIT_FAIL_CLOSED_AUTH
