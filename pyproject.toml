@@ -1,0 +1,4 @@
+[tool.pyrefly]
+python-interpreter-path = "C:/Users/Lokeshwar/AppData/Local/Programs/Python/Python312/python.exe"
+python-version = "3.12"
+search-path = ["backend"]

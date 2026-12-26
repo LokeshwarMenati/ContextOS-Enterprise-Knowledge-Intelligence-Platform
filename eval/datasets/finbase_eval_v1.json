@@ -1,0 +1,258 @@
+[
+  {
+    "id": "EV-01",
+    "category": "answerable",
+    "question": "What is the interest rate for senior citizens on a 1-year Fixed Deposit?",
+    "expected_sources": ["sample_1.pdf"],
+    "expected_keywords": ["8.00%", "0.50%", "60"],
+    "answerable": true
+  },
+  {
+    "id": "EV-02",
+    "category": "answerable",
+    "question": "What penalty applies if I break my Fixed Deposit prematurely, and what if I close it within 7 days?",
+    "expected_sources": ["sample_1.pdf"],
+    "expected_keywords": ["1.00%", "7 days", "zero interest"],
+    "answerable": true
+  },
+  {
+    "id": "EV-03",
+    "category": "answerable",
+    "question": "How can I avoid TDS deduction on my Fixed Deposit interest income?",
+    "expected_sources": ["sample_1.pdf"],
+    "expected_keywords": ["Form 15G", "Form 15H"],
+    "answerable": true
+  },
+  {
+    "id": "EV-04",
+    "category": "answerable",
+    "question": "What is the minimum amount to start a Mutual Fund SIP and buy 24K digital gold on FinBase?",
+    "expected_sources": ["sample_1.pdf"],
+    "expected_keywords": ["100", "10"],
+    "answerable": true
+  },
+  {
+    "id": "EV-05",
+    "category": "exclusion",
+    "question": "Does FinBase offer cryptocurrency trading like Bitcoin or Ethereum wallets?",
+    "expected_sources": ["sample_1.pdf"],
+    "expected_keywords": ["NOT", "cryptocurrency"],
+    "answerable": true
+  },
+  {
+    "id": "EV-06",
+    "category": "exclusion",
+    "question": "Can I apply for a loan against agricultural farmland?",
+    "expected_sources": ["sample_1.pdf"],
+    "expected_keywords": ["NOT", "agricultural"],
+    "answerable": true
+  },
+  {
+    "id": "EV-07",
+    "category": "answerable",
+    "question": "What is the UPI transfer limit during the first 24 hours after resetting my UPI PIN?",
+    "expected_sources": ["sample_2.pdf"],
+    "expected_keywords": ["5,000", "24 hours"],
+    "answerable": true
+  },
+  {
+    "id": "EV-08",
+    "category": "answerable",
+    "question": "What compensation is payable if my failed UPI transaction auto-reversal is delayed beyond T+2 business days?",
+    "expected_sources": ["sample_2.pdf"],
+    "expected_keywords": ["100", "T+2"],
+    "answerable": true
+  },
+  {
+    "id": "EV-09",
+    "category": "exact_code",
+    "question": "What does UPI response code U69 mean?",
+    "expected_sources": ["sample_2.pdf"],
+    "expected_keywords": ["timeout", "U69"],
+    "answerable": true
+  },
+  {
+    "id": "EV-10",
+    "category": "answerable",
+    "question": "What is the annual fee for the FinBase Luxe Credit Card and the spend waiver threshold?",
+    "expected_sources": ["sample_3.pdf"],
+    "expected_keywords": ["999", "1,20,000"],
+    "answerable": true
+  },
+  {
+    "id": "EV-11",
+    "category": "answerable",
+    "question": "What is the foreign currency markup fee on the FinBase Metal Credit Card?",
+    "expected_sources": ["sample_3.pdf"],
+    "expected_keywords": ["1.00%"],
+    "answerable": true
+  },
+  {
+    "id": "EV-12",
+    "category": "answerable",
+    "question": "How is the Minimum Amount Due (MAD) calculated on FinBase credit cards?",
+    "expected_sources": ["sample_3.pdf"],
+    "expected_keywords": ["5%", "250"],
+    "answerable": true
+  },
+  {
+    "id": "EV-13",
+    "category": "answerable",
+    "question": "What is the minimum average balance requirement for a FinBase Digital Savings Account?",
+    "expected_sources": ["sample_4.pdf"],
+    "expected_keywords": ["zero", "no Minimum Average Balance"],
+    "answerable": true
+  },
+  {
+    "id": "EV-14",
+    "category": "answerable",
+    "question": "What interest rate does a savings account balance above ₹10,00,000 earn?",
+    "expected_sources": ["sample_4.pdf"],
+    "expected_keywords": ["7.00%"],
+    "answerable": true
+  },
+  {
+    "id": "EV-15",
+    "category": "conflicting_reference",
+    "question": "What is the foreclosure charge if I close my personal loan before 24 months?",
+    "expected_sources": ["sample_5.pdf"],
+    "expected_keywords": ["3%", "24 months"],
+    "answerable": true
+  },
+  {
+    "id": "EV-16",
+    "category": "answerable",
+    "question": "What is the minimum CIBIL or Experian credit score required for a FinBase personal loan?",
+    "expected_sources": ["sample_5.pdf"],
+    "expected_keywords": ["720"],
+    "answerable": true
+  },
+  {
+    "id": "EV-17",
+    "category": "answerable",
+    "question": "What documents and prerequisites are required for Video KYC and what are the operating hours?",
+    "expected_sources": ["sample_6.pdf"],
+    "expected_keywords": ["PAN", "9:00 AM", "8:00 PM"],
+    "answerable": true
+  },
+  {
+    "id": "EV-18",
+    "category": "answerable",
+    "question": "What is FinBase's Zero Liability fraud policy if unauthorized fraud is reported within 3 days?",
+    "expected_sources": ["sample_6.pdf"],
+    "expected_keywords": ["Zero Liability", "3 calendar days", "100%"],
+    "answerable": true
+  },
+  {
+    "id": "EV-19",
+    "category": "multi_document",
+    "question": "How can I freeze my card immediately in the FinBase app and what is the 24/7 fraud helpline?",
+    "expected_sources": ["sample_3.pdf", "sample_6.pdf"],
+    "expected_keywords": ["1800-FIN-BASE", "Freeze"],
+    "answerable": true
+  },
+  {
+    "id": "EV-20",
+    "category": "unanswerable",
+    "question": "What is FinBase's current interest rate for residential home loans and mortgages?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "EV-21",
+    "category": "unanswerable",
+    "question": "Does FinBase offer NRE/NRO accounts for NRI customers residing in Singapore?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "EV-22",
+    "category": "unanswerable",
+    "question": "What is the maximum moratorium period for a FinBase overseas education loan?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "EV-23",
+    "category": "exact_code",
+    "question": "What is covered under document code FB-POL-PL-2026-V4?",
+    "expected_sources": ["sample_5.pdf"],
+    "expected_keywords": ["Personal Loan"],
+    "answerable": true
+  },
+  {
+    "id": "EV-24",
+    "category": "exact_code",
+    "question": "Which forms exempt FD interest from TDS deduction under Indian tax rules?",
+    "expected_sources": ["sample_1.pdf"],
+    "expected_keywords": ["15G", "15H"],
+    "answerable": true
+  },
+  {
+    "id": "EV-25",
+    "category": "shorthand_acronym",
+    "question": "hey fd rate",
+    "expected_sources": ["sample_1.pdf"],
+    "expected_keywords": ["7.50%", "8.00%"],
+    "answerable": true
+  },
+  {
+    "id": "EV-26",
+    "category": "shorthand_acronym",
+    "question": "upi limit after pin reset",
+    "expected_sources": ["sample_2.pdf"],
+    "expected_keywords": ["5,000", "24 hours"],
+    "answerable": true
+  },
+  {
+    "id": "EV-27",
+    "category": "temporal_polarity",
+    "question": "What is the foreclosure charge AFTER completing 24 months on a personal loan?",
+    "expected_sources": ["sample_5.pdf"],
+    "expected_keywords": ["1.5%"],
+    "answerable": true
+  },
+  {
+    "id": "EV-28",
+    "category": "temporal_polarity",
+    "question": "Is full foreclosure allowed within the initial 6 months from personal loan disbursal?",
+    "expected_sources": ["sample_5.pdf"],
+    "expected_keywords": ["NOT", "6 months"],
+    "answerable": true
+  },
+  {
+    "id": "EV-29",
+    "category": "multi_document",
+    "question": "Compare the contactless tap-to-pay daily limit anomaly between the Savings manual and Credit Card handbook.",
+    "expected_sources": ["sample_4.pdf", "sample_3.pdf"],
+    "expected_keywords": ["5,000"],
+    "answerable": true
+  },
+  {
+    "id": "EV-30",
+    "category": "unanswerable",
+    "question": "What is the interest rate and LTV ratio on a FinBase auto vehicle loan for electric cars?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "EV-31",
+    "category": "unanswerable",
+    "question": "What is the cashless hospitalization claim process for FinBase family health insurance?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "EV-32",
+    "category": "unanswerable",
+    "question": "What are FinBase's current margin trading leverage ratios for NSE stock futures?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "answerable": false
+  }
+]

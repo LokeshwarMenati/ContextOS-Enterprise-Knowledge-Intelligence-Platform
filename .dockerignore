@@ -1,0 +1,34 @@
+# Git & IDE
+.git
+.gitignore
+.vscode
+.idea
+
+# Secrets & local env
+.env
+.env.*
+!.env.example
+client_secret*.json
+
+# Local databases, runtime vectors & uploads
+*.db
+*.sqlite
+*.sqlite3
+backend/data/
+data/uploads/
+eval/results/
+
+# Python caches
+**/__pycache__
+**/*.pyc
+**/*.pyo
+.pytest_cache
+.venv
+venv
+
+# Node & build artifacts
+node_modules
+frontend/node_modules
+frontend/dist
+frontend/.vite
+*.log

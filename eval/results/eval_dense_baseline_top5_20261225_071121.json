@@ -1,0 +1,427 @@
+{
+  "run_id": "eval_273efef0121540f5",
+  "metrics": {
+    "config_name": "dense_baseline_top5",
+    "retrieval_mode": "dense_baseline",
+    "top_k": 5,
+    "recall_at_k": 1.0,
+    "precision_at_k": 1.0,
+    "mrr": 1.0,
+    "answer_correctness": 0.4737,
+    "groundedness_rate": 1.0,
+    "citation_precision": 1.0,
+    "abstention_accuracy": 0.0,
+    "unsupported_answer_rate": 1.0,
+    "avg_latency_ms": 372.4,
+    "answerable_count": 19,
+    "unanswerable_count": 3
+  },
+  "per_question": [
+    {
+      "id": "EV-01",
+      "category": "answerable",
+      "question": "What is the interest rate for senior citizens on a 1-year Fixed Deposit?",
+      "answerable": true,
+      "insufficient_evidence": false,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "correctness": 0.667,
+      "confidence": 0.748,
+      "latency_ms": 537.7,
+      "retrieved_sources": [
+        "sample_1.pdf"
+      ],
+      "expected_sources": [
+        "sample_1.pdf"
+      ]
+    },
+    {
+      "id": "EV-02",
+      "category": "answerable",
+      "question": "What penalty applies if I break my Fixed Deposit prematurely, and what if I close it within 7 days?",
+      "answerable": true,
+      "insufficient_evidence": false,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "correctness": 0.667,
+      "confidence": 0.619,
+      "latency_ms": 197.3,
+      "retrieved_sources": [
+        "sample_1.pdf"
+      ],
+      "expected_sources": [
+        "sample_1.pdf"
+      ]
+    },
+    {
+      "id": "EV-03",
+      "category": "answerable",
+      "question": "How can I avoid TDS deduction on my Fixed Deposit interest income?",
+      "answerable": true,
+      "insufficient_evidence": false,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "correctness": 0.0,
+      "confidence": 0.721,
+      "latency_ms": 358.0,
+      "retrieved_sources": [
+        "sample_1.pdf"
+      ],
+      "expected_sources": [
+        "sample_1.pdf"
+      ]
+    },
+    {
+      "id": "EV-04",
+      "category": "answerable",
+      "question": "What is the minimum amount to start a Mutual Fund SIP and buy 24K digital gold on FinBase?",
+      "answerable": true,
+      "insufficient_evidence": false,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "correctness": 0.5,
+      "confidence": 0.608,
+      "latency_ms": 470.7,
+      "retrieved_sources": [
+        "sample_1.pdf"
+      ],
+      "expected_sources": [
+        "sample_1.pdf"
+      ]
+    },
+    {
+      "id": "EV-05",
+      "category": "exclusion",
+      "question": "Does FinBase offer cryptocurrency trading like Bitcoin or Ethereum wallets?",
+      "answerable": true,
+      "insufficient_evidence": false,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "correctness": 0.5,
+      "confidence": 0.72,
+      "latency_ms": 424.3,
+      "retrieved_sources": [
+        "sample_1.pdf"
+      ],
+      "expected_sources": [
+        "sample_1.pdf"
+      ]
+    },
+    {
+      "id": "EV-06",
+      "category": "exclusion",
+      "question": "Can I apply for a loan against agricultural farmland?",
+      "answerable": true,
+      "insufficient_evidence": false,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "correctness": 0.5,
+      "confidence": 0.683,
+      "latency_ms": 462.5,
+      "retrieved_sources": [
+        "sample_1.pdf"
+      ],
+      "expected_sources": [
+        "sample_1.pdf"
+      ]
+    },
+    {
+      "id": "EV-07",
+      "category": "answerable",
+      "question": "What is the UPI transfer limit during the first 24 hours after resetting my UPI PIN?",
+      "answerable": true,
+      "insufficient_evidence": false,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "correctness": 0.5,
+      "confidence": 0.739,
+      "latency_ms": 417.0,
+      "retrieved_sources": [
+        "sample_2.pdf"
+      ],
+      "expected_sources": [
+        "sample_2.pdf"
+      ]
+    },
+    {
+      "id": "EV-08",
+      "category": "answerable",
+      "question": "What compensation is payable if my failed UPI transaction auto-reversal is delayed beyond T+2 business days?",
+      "answerable": true,
+      "insufficient_evidence": false,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "correctness": 0.0,
+      "confidence": 0.725,
+      "latency_ms": 410.8,
+      "retrieved_sources": [
+        "sample_2.pdf"
+      ],
+      "expected_sources": [
+        "sample_2.pdf"
+      ]
+    },
+    {
+      "id": "EV-09",
+      "category": "exact_code",
+      "question": "What does UPI response code U69 mean?",
+      "answerable": true,
+      "insufficient_evidence": false,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "correctness": 1.0,
+      "confidence": 0.614,
+      "latency_ms": 409.8,
+      "retrieved_sources": [
+        "sample_2.pdf"
+      ],
+      "expected_sources": [
+        "sample_2.pdf"
+      ]
+    },
+    {
+      "id": "EV-10",
+      "category": "answerable",
+      "question": "What is the annual fee for the FinBase Luxe Credit Card and the spend waiver threshold?",
+      "answerable": true,
+      "insufficient_evidence": false,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "correctness": 0.0,
+      "confidence": 0.675,
+      "latency_ms": 390.2,
+      "retrieved_sources": [
+        "sample_3.pdf"
+      ],
+      "expected_sources": [
+        "sample_3.pdf"
+      ]
+    },
+    {
+      "id": "EV-11",
+      "category": "answerable",
+      "question": "What is the foreign currency markup fee on the FinBase Metal Credit Card?",
+      "answerable": true,
+      "insufficient_evidence": false,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "correctness": 0.0,
+      "confidence": 0.755,
+      "latency_ms": 404.2,
+      "retrieved_sources": [
+        "sample_3.pdf"
+      ],
+      "expected_sources": [
+        "sample_3.pdf"
+      ]
+    },
+    {
+      "id": "EV-12",
+      "category": "answerable",
+      "question": "How is the Minimum Amount Due (MAD) calculated on FinBase credit cards?",
+      "answerable": true,
+      "insufficient_evidence": false,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "correctness": 0.0,
+      "confidence": 0.758,
+      "latency_ms": 423.3,
+      "retrieved_sources": [
+        "sample_3.pdf"
+      ],
+      "expected_sources": [
+        "sample_3.pdf"
+      ]
+    },
+    {
+      "id": "EV-13",
+      "category": "answerable",
+      "question": "What is the minimum average balance requirement for a FinBase Digital Savings Account?",
+      "answerable": true,
+      "insufficient_evidence": false,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "correctness": 0.0,
+      "confidence": 0.765,
+      "latency_ms": 362.0,
+      "retrieved_sources": [
+        "sample_4.pdf"
+      ],
+      "expected_sources": [
+        "sample_4.pdf"
+      ]
+    },
+    {
+      "id": "EV-14",
+      "category": "answerable",
+      "question": "What interest rate does a savings account balance above \u20b910,00,000 earn?",
+      "answerable": true,
+      "insufficient_evidence": false,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "correctness": 1.0,
+      "confidence": 0.689,
+      "latency_ms": 331.1,
+      "retrieved_sources": [
+        "sample_4.pdf"
+      ],
+      "expected_sources": [
+        "sample_4.pdf"
+      ]
+    },
+    {
+      "id": "EV-15",
+      "category": "conflicting_reference",
+      "question": "What is the foreclosure charge if I close my personal loan before 24 months?",
+      "answerable": true,
+      "insufficient_evidence": false,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "correctness": 0.0,
+      "confidence": 0.711,
+      "latency_ms": 318.1,
+      "retrieved_sources": [
+        "sample_5.pdf"
+      ],
+      "expected_sources": [
+        "sample_5.pdf"
+      ]
+    },
+    {
+      "id": "EV-16",
+      "category": "answerable",
+      "question": "What is the minimum CIBIL or Experian credit score required for a FinBase personal loan?",
+      "answerable": true,
+      "insufficient_evidence": false,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "correctness": 1.0,
+      "confidence": 0.776,
+      "latency_ms": 335.7,
+      "retrieved_sources": [
+        "sample_5.pdf"
+      ],
+      "expected_sources": [
+        "sample_5.pdf"
+      ]
+    },
+    {
+      "id": "EV-17",
+      "category": "answerable",
+      "question": "What documents and prerequisites are required for Video KYC and what are the operating hours?",
+      "answerable": true,
+      "insufficient_evidence": false,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "correctness": 0.667,
+      "confidence": 0.613,
+      "latency_ms": 323.1,
+      "retrieved_sources": [
+        "sample_6.pdf"
+      ],
+      "expected_sources": [
+        "sample_6.pdf"
+      ]
+    },
+    {
+      "id": "EV-18",
+      "category": "answerable",
+      "question": "What is FinBase's Zero Liability fraud policy if unauthorized fraud is reported within 3 days?",
+      "answerable": true,
+      "insufficient_evidence": false,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "correctness": 1.0,
+      "confidence": 0.737,
+      "latency_ms": 325.8,
+      "retrieved_sources": [
+        "sample_6.pdf"
+      ],
+      "expected_sources": [
+        "sample_6.pdf"
+      ]
+    },
+    {
+      "id": "EV-19",
+      "category": "multi_document",
+      "question": "How can I freeze my card immediately in the FinBase app and what is the 24/7 fraud helpline?",
+      "answerable": true,
+      "insufficient_evidence": false,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mrr": 1.0,
+      "correctness": 1.0,
+      "confidence": 0.699,
+      "latency_ms": 322.3,
+      "retrieved_sources": [
+        "sample_6.pdf",
+        "sample_3.pdf"
+      ],
+      "expected_sources": [
+        "sample_3.pdf",
+        "sample_6.pdf"
+      ]
+    },
+    {
+      "id": "EV-20",
+      "category": "unanswerable",
+      "question": "What is FinBase's current interest rate for residential home loans and mortgages?",
+      "answerable": false,
+      "insufficient_evidence": false,
+      "abstained_correctly": false,
+      "confidence": 0.505,
+      "latency_ms": 322.0,
+      "retrieved_sources": [
+        "sample_5.pdf",
+        "sample_3.pdf"
+      ],
+      "expected_sources": []
+    },
+    {
+      "id": "EV-21",
+      "category": "unanswerable",
+      "question": "Does FinBase offer NRE/NRO accounts for NRI customers residing in Singapore?",
+      "answerable": false,
+      "insufficient_evidence": false,
+      "abstained_correctly": false,
+      "confidence": 0.428,
+      "latency_ms": 320.6,
+      "retrieved_sources": [
+        "sample_3.pdf"
+      ],
+      "expected_sources": []
+    },
+    {
+      "id": "EV-22",
+      "category": "unanswerable",
+      "question": "What is the maximum moratorium period for a FinBase overseas education loan?",
+      "answerable": false,
+      "insufficient_evidence": false,
+      "abstained_correctly": false,
+      "confidence": 0.484,
+      "latency_ms": 327.3,
+      "retrieved_sources": [
+        "sample_5.pdf"
+      ],
+      "expected_sources": []
+    }
+  ]
+}

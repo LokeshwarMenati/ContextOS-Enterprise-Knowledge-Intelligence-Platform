@@ -1,0 +1,8 @@
+{
+  "pythonVersion": "3.12",
+  "pythonPlatform": "Windows",
+  "extraPaths": ["backend"],
+  "include": ["backend/app", "backend/tests"],
+  "venvPath": "C:/Users/Lokeshwar/AppData/Local/Programs/Python",
+  "venv": "Python312"
+}
