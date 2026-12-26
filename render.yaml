@@ -15,6 +15,8 @@ services:
         value: "false"
       - key: SECRET_KEY
         generateValue: true
+      - key: DEFAULT_ADMIN_PASSWORD
+        generateValue: true
       - key: CORS_ORIGINS
         value: https://frontend-sand-eight-xya4czd8dy.vercel.app
       - key: LLM_PROVIDER
