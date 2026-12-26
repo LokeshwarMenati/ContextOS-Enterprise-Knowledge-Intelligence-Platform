@@ -1,0 +1,33 @@
+# Render Blueprint for ContextOS FastAPI Backend
+# Deploy at: https://dashboard.render.com/blueprints
+services:
+  - type: web
+    name: contextos-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile.backend
+    plan: starter
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://frontend-sand-eight-xya4czd8dy.vercel.app
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-flash-lite-latest
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: UVICORN_WORKERS
+        value: "1"
+      - key: PORT
+        value: "8000"
+      - key: DATABASE_URL
+        value: sqlite:////app/backend/data/contextos.db
+      - key: RATE_LIMIT_FAIL_CLOSED_AUTH
+        value: "false"
