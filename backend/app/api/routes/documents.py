@@ -121,7 +121,7 @@ def load_demo_corpus(
             issuing_authority=src_doc.issuing_authority,
             file_type=src_doc.file_type,
             file_size_bytes=src_doc.file_size_bytes,
-            file_path=src_doc.file_path,
+            storage_path=src_doc.storage_path,
             content_hash=src_doc.content_hash,
             version=src_doc.version,
             page_count=src_doc.page_count,
@@ -129,6 +129,7 @@ def load_demo_corpus(
             unique_chunk_count=src_doc.unique_chunk_count,
             duplicate_chunk_count=src_doc.duplicate_chunk_count,
             status="indexed",
+            metadata_json=dict(src_doc.metadata_json or {}),
             embedding_model=src_doc.embedding_model,
         )
         db.add(new_doc)
@@ -140,44 +141,43 @@ def load_demo_corpus(
             .order_by(DocumentChunk.chunk_index)
             .all()
         )
-        # First pass: create new chunks and map old_chunk_id -> new_chunk_id
+        # First pass: create new chunks and map old chunk id -> new chunk id
         id_map = {}
         new_chunks_by_old_id = {}
         for sc in src_chunks:
             new_cid = f"{new_doc.id}_c{sc.chunk_index:04d}"
-            id_map[sc.chunk_id] = new_cid
+            id_map[sc.id] = new_cid
             nc = DocumentChunk(
+                id=new_cid,
                 document_id=new_doc.id,
                 workspace_id=ws.id,
-                chunk_id=new_cid,
                 chunk_index=sc.chunk_index,
                 section=sc.section,
-                page_start=sc.page_start,
-                page_end=sc.page_end,
+                page_number=sc.page_number,
                 chunk_type=sc.chunk_type,
-                content=sc.content,
-                token_estimate=sc.token_estimate,
-                content_hash=sc.content_hash,
+                text=sc.text,
+                char_count=sc.char_count,
+                content_fingerprint=sc.content_fingerprint,
                 is_duplicate=sc.is_duplicate,
-                duplicate_of=None,
+                canonical_chunk_id=None,
                 metadata_json=dict(sc.metadata_json or {}),
             )
             db.add(nc)
-            new_chunks_by_old_id[sc.chunk_id] = nc
+            new_chunks_by_old_id[sc.id] = nc
 
         for sc in src_chunks:
-            if sc.duplicate_of and sc.duplicate_of in id_map:
-                new_chunks_by_old_id[sc.chunk_id].duplicate_of = id_map[sc.duplicate_of]
+            if sc.canonical_chunk_id and sc.canonical_chunk_id in id_map:
+                new_chunks_by_old_id[sc.id].canonical_chunk_id = id_map[sc.canonical_chunk_id]
 
         # Copy pre-computed embeddings from the public demo ChromaDB collection into this workspace
-        canonical_old_ids = [sc.chunk_id for sc in src_chunks if not sc.is_duplicate]
+        canonical_old_ids = [sc.id for sc in src_chunks if not sc.is_duplicate]
         if canonical_old_ids:
             fetched = src_col.get(ids=canonical_old_ids, include=["embeddings", "documents", "metadatas"])
             f_ids = fetched.get("ids") or []
             f_embs = fetched.get("embeddings")
             f_docs = fetched.get("documents") or []
             f_metas = fetched.get("metadatas") or []
-            if f_ids and f_embs is not None and len(f_embs) == len(f_ids):
+            if len(f_ids) > 0 and f_embs is not None and len(f_embs) == len(f_ids):
                 new_ids = []
                 new_embs = []
                 new_texts = []
@@ -191,7 +191,7 @@ def load_demo_corpus(
                     m["document_id"] = str(new_doc.id)
                     m["chunk_id"] = mapped_id
                     new_ids.append(mapped_id)
-                    new_embs.append(list(emb))
+                    new_embs.append([float(x) for x in emb])
                     new_texts.append(text)
                     new_metas.append(m)
                 vs.upsert_chunks(ws.id, new_ids, new_texts, new_embs, new_metas)
@@ -199,8 +199,8 @@ def load_demo_corpus(
         loaded_count += 1
 
     db.commit()
-    get_retrieval_service().invalidate_workspace(ws.id)
-    query_cache.clear_workspace(ws.id)
+    get_retrieval_service().invalidate_workspace_bm25(ws.id)
+    query_cache.clear()
 
     log_audit_event(
         db,
