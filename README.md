@@ -2,6 +2,12 @@
 
 > **Stop searching across scattered documents. Make decisions with verified evidence.**
 
+### Live Links
+- **Live Web App (Vercel):** https://frontend-sand-eight-xya4czd8dy.vercel.app
+- **Backend API & Swagger Docs (Render):** https://contextos-backend-cpzo.onrender.com/docs
+- **Health Check:** https://contextos-backend-cpzo.onrender.com/health
+- **GitHub Repository:** https://github.com/LokeshwarMenati/ContextOS-Enterprise-Knowledge-Intelligence-Platform
+
 **ContextOS** is a full-stack, multi-tenant **Enterprise Knowledge & Intelligence Platform** built on top of the **ARTH AI/ML Engineering Assignment** (*FinBase Customer Support Assistant using Retrieval-Augmented Generation*). It ingests complex enterprise documents (PDF, DOCX, TXT, MD, CSV, XLSX), deduplicates noisy template clones, performs hybrid dense + lexical retrieval with verification guardrails, and returns citation-backed answers powered by **live Google Gemini AI** (with a deterministic extractive fallback), alongside policy comparison, conflict/gap detection, safe spreadsheet analytics, approval-gated workflows, and a full React + TypeScript enterprise dashboard.
 
 ---
