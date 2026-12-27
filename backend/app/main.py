@@ -61,7 +61,7 @@ app.add_middleware(
 
 
 @app.get("/health", tags=["System"])
-def health_check():
+async def health_check():
     return {
         "status": "ok",
         "service": settings.app_name,
