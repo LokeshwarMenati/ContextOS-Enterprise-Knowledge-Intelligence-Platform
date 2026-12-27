@@ -213,10 +213,16 @@ export const InteractiveRagDemo: React.FC = () => {
         </div>
 
         {questionsLoading ? (
-          <div className="demo-question-grid">
-            {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="skeleton" style={{ height: 48, borderRadius: 10 }} />
-            ))}
+          <div>
+            <div className="demo-question-grid">
+              {[0, 1, 2, 3].map((i) => (
+                <div key={i} className="skeleton" style={{ height: 48, borderRadius: 10 }} />
+              ))}
+            </div>
+            <div className="flex-row text-xs text-muted mt-2" style={{ gap: 6 }}>
+              <RefreshCw size={12} className="spin" />
+              <span>Waking up live backend (Render free tier takes ~20–45s after idle)...</span>
+            </div>
           </div>
         ) : questionsError ? (
           <div className="alert alert-danger" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
