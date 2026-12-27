@@ -28,7 +28,17 @@ USER contextos
 WORKDIR /app/backend
 EXPOSE 8000
 
+# Pre-seed the public FinBase demo corpus at build time (high-RAM build machine)
+# so the 512MB runtime container never hits OOM parsing/embedding PDFs.
+# APP_ENV=production ensures no default admin account is created.
+# Note: these env vars are scoped strictly to this single build-time RUN command.
+RUN APP_ENV=production \
+    DATABASE_URL=sqlite:////app/backend/data/contextos.db \
+    SECRET_KEY=build-time-only-placeholder-key-not-used-at-runtime-012345 \
+    DEFAULT_ADMIN_PASSWORD=build-time-only-unused-password-98765 \
+    python -m app.seed
+
 HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=3 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"
 
-CMD ["sh", "-c", "python -m app.seed && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers ${UVICORN_WORKERS:-2}"]
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers ${UVICORN_WORKERS:-2}"]
