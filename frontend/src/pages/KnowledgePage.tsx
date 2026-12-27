@@ -7,6 +7,7 @@ export const KnowledgePage: React.FC = () => {
   const [docs, setDocs] = useState<DocumentItem[]>([]);
   const [filter, setFilter] = useState('');
   const [uploading, setUploading] = useState(false);
+  const [loadingDemo, setLoadingDemo] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
@@ -32,6 +33,23 @@ export const KnowledgePage: React.FC = () => {
       setErr(ex.message);
     } finally {
       setUploading(false);
+    }
+  };
+
+  const handleLoadDemo = async () => {
+    setLoadingDemo(true);
+    setMsg('');
+    setErr('');
+    try {
+      const res = await apiRequest<{ loaded: number; skipped: number }>('/api/v1/documents/load-demo-corpus', {
+        method: 'POST',
+      });
+      setMsg(`Loaded ${res.loaded} FinBase demo PDFs into your isolated workspace (${res.skipped} already present).`);
+      load();
+    } catch (ex: any) {
+      setErr(ex.message || 'Failed to load demo PDFs.');
+    } finally {
+      setLoadingDemo(false);
     }
   };
 
@@ -104,6 +122,25 @@ export const KnowledgePage: React.FC = () => {
 
       {msg && <div className="alert alert-success">{msg}</div>}
       {err && <div className="alert alert-danger">{err}</div>}
+
+      {docs.length === 0 && (
+        <div className="card flex-between flex-wrap" style={{ gap: 12 }}>
+          <div>
+            <div className="font-bold" style={{ fontSize: 14.5 }}>Your isolated workspace has no documents yet</div>
+            <div className="text-muted text-sm mt-1">
+              Upload your own files above, or load the 6 pre-indexed FinBase policy PDFs (152 pages) in 1 click to explore AI Assistant, Policy Comparison & Conflicts.
+            </div>
+          </div>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={handleLoadDemo}
+            disabled={loadingDemo}
+          >
+            {loadingDemo ? 'Loading 6 PDFs...' : 'Load FinBase Demo PDFs (6)'}
+          </button>
+        </div>
+      )}
 
       <div className="card">
         <div className="card-header">

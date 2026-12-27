@@ -14,7 +14,7 @@ from app.auth.security import get_current_user, get_user_workspace, require_role
 from app.core.cache import query_cache
 from app.core.config import get_settings
 from app.core.rate_limit import enforce_rate_limit
-from app.db.models import Document, DocumentChunk, User
+from app.db.models import Document, DocumentChunk, User, Workspace
 from app.db.session import get_db
 from app.ingestion.indexer import index_file_into_workspace
 from app.ingestion.multi_loader import validate_upload_file
@@ -62,6 +62,164 @@ def list_documents(
         .all()
     )
     return [_doc_dto(d) for d in docs]
+
+
+@router.post("/load-demo-corpus")
+def load_demo_corpus(
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """
+    Safely clone the 6 approved public FinBase sample PDFs and their pre-computed
+    embeddings into the authenticated user's own isolated workspace.
+    - Never shares private tenant data or other users' uploads.
+    - Never re-runs PyMuPDF/ONNX embedding at runtime (fast & <5 MB RAM on 512 MB hosts).
+    """
+    settings = get_settings()
+    ws = get_user_workspace(db, user)
+    demo_ws = db.query(Workspace).filter(Workspace.slug == settings.default_workspace_slug).first()
+    if not demo_ws:
+        raise HTTPException(status_code=503, detail="Public FinBase demo corpus is unavailable.")
+
+    approved_names = {f"sample_{i}.pdf" for i in range(1, 7)}
+    src_docs = (
+        db.query(Document)
+        .filter(
+            Document.workspace_id == demo_ws.id,
+            Document.filename.in_(approved_names),
+            Document.status == "indexed",
+        )
+        .order_by(Document.filename)
+        .all()
+    )
+    if not src_docs:
+        raise HTTPException(status_code=503, detail="Public FinBase demo corpus is not indexed.")
+
+    if ws.id == demo_ws.id:
+        return {"loaded": 0, "skipped": len(src_docs), "documents": [_doc_dto(d) for d in src_docs]}
+
+    existing_hashes = {
+        d.filename: d.content_hash
+        for d in db.query(Document).filter(Document.workspace_id == ws.id).all()
+    }
+    vs = get_vector_store()
+    src_col = vs.get_collection(demo_ws.id)
+
+    loaded_count = 0
+    skipped_count = 0
+    for src_doc in src_docs:
+        if src_doc.filename in existing_hashes:
+            skipped_count += 1
+            continue
+
+        new_doc = Document(
+            workspace_id=ws.id,
+            filename=src_doc.filename,
+            title=src_doc.title,
+            doc_code=src_doc.doc_code,
+            effective_date=src_doc.effective_date,
+            issuing_authority=src_doc.issuing_authority,
+            file_type=src_doc.file_type,
+            file_size_bytes=src_doc.file_size_bytes,
+            file_path=src_doc.file_path,
+            content_hash=src_doc.content_hash,
+            version=src_doc.version,
+            page_count=src_doc.page_count,
+            chunk_count=src_doc.chunk_count,
+            unique_chunk_count=src_doc.unique_chunk_count,
+            duplicate_chunk_count=src_doc.duplicate_chunk_count,
+            status="indexed",
+            embedding_model=src_doc.embedding_model,
+        )
+        db.add(new_doc)
+        db.flush()
+
+        src_chunks = (
+            db.query(DocumentChunk)
+            .filter(DocumentChunk.document_id == src_doc.id)
+            .order_by(DocumentChunk.chunk_index)
+            .all()
+        )
+        # First pass: create new chunks and map old_chunk_id -> new_chunk_id
+        id_map = {}
+        new_chunks_by_old_id = {}
+        for sc in src_chunks:
+            new_cid = f"{new_doc.id}_c{sc.chunk_index:04d}"
+            id_map[sc.chunk_id] = new_cid
+            nc = DocumentChunk(
+                document_id=new_doc.id,
+                workspace_id=ws.id,
+                chunk_id=new_cid,
+                chunk_index=sc.chunk_index,
+                section=sc.section,
+                page_start=sc.page_start,
+                page_end=sc.page_end,
+                chunk_type=sc.chunk_type,
+                content=sc.content,
+                token_estimate=sc.token_estimate,
+                content_hash=sc.content_hash,
+                is_duplicate=sc.is_duplicate,
+                duplicate_of=None,
+                metadata_json=dict(sc.metadata_json or {}),
+            )
+            db.add(nc)
+            new_chunks_by_old_id[sc.chunk_id] = nc
+
+        for sc in src_chunks:
+            if sc.duplicate_of and sc.duplicate_of in id_map:
+                new_chunks_by_old_id[sc.chunk_id].duplicate_of = id_map[sc.duplicate_of]
+
+        # Copy pre-computed embeddings from the public demo ChromaDB collection into this workspace
+        canonical_old_ids = [sc.chunk_id for sc in src_chunks if not sc.is_duplicate]
+        if canonical_old_ids:
+            fetched = src_col.get(ids=canonical_old_ids, include=["embeddings", "documents", "metadatas"])
+            f_ids = fetched.get("ids") or []
+            f_embs = fetched.get("embeddings")
+            f_docs = fetched.get("documents") or []
+            f_metas = fetched.get("metadatas") or []
+            if f_ids and f_embs is not None and len(f_embs) == len(f_ids):
+                new_ids = []
+                new_embs = []
+                new_texts = []
+                new_metas = []
+                for old_id, emb, text, meta in zip(f_ids, f_embs, f_docs, f_metas):
+                    mapped_id = id_map.get(old_id)
+                    if not mapped_id:
+                        continue
+                    m = dict(meta or {})
+                    m["workspace_id"] = str(ws.id)
+                    m["document_id"] = str(new_doc.id)
+                    m["chunk_id"] = mapped_id
+                    new_ids.append(mapped_id)
+                    new_embs.append(list(emb))
+                    new_texts.append(text)
+                    new_metas.append(m)
+                vs.upsert_chunks(ws.id, new_ids, new_texts, new_embs, new_metas)
+
+        loaded_count += 1
+
+    db.commit()
+    get_retrieval_service().invalidate_workspace(ws.id)
+    query_cache.clear_workspace(ws.id)
+
+    log_audit_event(
+        db,
+        action="demo_corpus_loaded",
+        workspace_id=ws.id,
+        user_id=user.id,
+        user_email=user.email,
+        resource_type="workspace",
+        resource_id=ws.id,
+        details={"loaded": loaded_count, "skipped": skipped_count},
+    )
+
+    all_docs = (
+        db.query(Document)
+        .filter(Document.workspace_id == ws.id)
+        .order_by(Document.filename)
+        .all()
+    )
+    return {"loaded": loaded_count, "skipped": skipped_count, "documents": [_doc_dto(d) for d in all_docs]}
 
 
 @router.post("/upload")

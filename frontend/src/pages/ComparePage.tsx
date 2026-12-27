@@ -37,11 +37,12 @@ export const ComparePage: React.FC = () => {
   const [docB, setDocB] = useState('');
   const [result, setResult] = useState<any>(null);
   const [loading, setLoading] = useState(false);
+  const [loadingDemo, setLoadingDemo] = useState(false);
   const [err, setErr] = useState('');
   const [liveRunning, setLiveRunning] = useState(true);
   const [tick, setTick] = useState(0);
 
-  useEffect(() => {
+  const loadDocs = () => {
     apiRequest<DocumentItem[]>('/api/v1/documents').then((list) => {
       setDocs(list);
       if (list.length >= 2) {
@@ -49,7 +50,22 @@ export const ComparePage: React.FC = () => {
         setDocB(list[1].id);
       }
     });
-  }, []);
+  };
+
+  useEffect(loadDocs, []);
+
+  const loadDemoCorpus = async () => {
+    setErr('');
+    setLoadingDemo(true);
+    try {
+      await apiRequest('/api/v1/documents/load-demo-corpus', { method: 'POST' });
+      loadDocs();
+    } catch (e: any) {
+      setErr(e.message || 'Failed to load demo PDFs.');
+    } finally {
+      setLoadingDemo(false);
+    }
+  };
 
   // Continuous live ticker driving the flowing comparison graph & rotating donut highlights
   useEffect(() => {
@@ -136,6 +152,21 @@ export const ComparePage: React.FC = () => {
           </button>
         </div>
         {err && <div className="alert alert-danger mt-2">{err}</div>}
+        {docs.length < 2 && (
+          <div className="alert alert-info mt-3 flex-between flex-wrap" style={{ gap: 10 }}>
+            <span>
+              Your isolated workspace needs at least <strong>2 indexed documents</strong> to compare policies.
+            </span>
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={loadDemoCorpus}
+              disabled={loadingDemo}
+            >
+              {loadingDemo ? 'Loading 6 PDFs...' : 'Load FinBase Demo PDFs (6)'}
+            </button>
+          </div>
+        )}
       </div>
 
       {result && (
