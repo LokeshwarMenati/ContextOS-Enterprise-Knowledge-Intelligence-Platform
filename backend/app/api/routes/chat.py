@@ -434,6 +434,9 @@ def list_demo_questions(request: Request, response: Response):
     }
 
 
+_demo_response_cache: Dict[str, Dict[str, Any]] = {}
+
+
 @router.post("/demo")
 def ask_demo_question(
     payload: DemoAskRequest,
@@ -469,6 +472,11 @@ def ask_demo_question(
     if not ws:
         raise HTTPException(status_code=503, detail="Public demonstration workspace is currently unavailable.")
 
+    cache_key = f"{ws.id}:{item['id']}:{settings.llm_provider}"
+    cached_payload = _demo_response_cache.get(cache_key)
+    if cached_payload is not None:
+        return cached_payload
+
     approved_docs = (
         db.query(Document)
         .filter(
@@ -495,7 +503,7 @@ def ask_demo_question(
     )
 
     telemetry = result.get("telemetry", {})
-    return {
+    payload_out = {
         "question_id": item["id"],
         "category": item["category"],
         "label": item["label"],
@@ -515,3 +523,6 @@ def ask_demo_question(
             "model": telemetry.get("model", ""),
         },
     }
+    if not any(w.get("type") == "provider_fallback" for w in payload_out["warnings"]):
+        _demo_response_cache[cache_key] = payload_out
+    return payload_out
